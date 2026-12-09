@@ -1,3 +1,3 @@
 package utils
 
-type AocFunc func(string) int
+type AocFunc func(string, ...any) string

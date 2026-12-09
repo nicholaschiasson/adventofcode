@@ -1,6 +1,7 @@
 package day17
 
 import (
+	"fmt"
 	"math"
 	"strings"
 )
@@ -76,7 +77,7 @@ func leastHeatLoss(graph *Graph, sx, sy, dx, dy, minSteps, maxSteps int) int {
 	return int(distance)
 }
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	graph := Graph{
 		nodes: [][]*Node{},
 	}
@@ -99,5 +100,5 @@ func Part01(input string) int {
 			}
 		}
 	}
-	return leastHeatLoss(&graph, 0, 0, len(graph.nodes[0])-1, len(graph.nodes)-1, 1, 3)
+	return fmt.Sprint(leastHeatLoss(&graph, 0, 0, len(graph.nodes[0])-1, len(graph.nodes)-1, 1, 3))
 }

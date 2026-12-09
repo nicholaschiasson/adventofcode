@@ -8,7 +8,7 @@ import (
 	"github.com/nicholaschiasson/adventofcode/utils"
 )
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	invalids := make([]int, 0)
 
 	for _, r := range strings.Split(input, ",") {
@@ -59,5 +59,5 @@ func Part02(input string) int {
 		sum += i
 	}
 
-	return sum
+	return fmt.Sprint(sum)
 }

@@ -1,4 +1,4 @@
 
-func Part01(input string) int {
-	return 0
+func Part01(input string, _ ...any) string {
+	return "0"
 }

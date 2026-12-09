@@ -9,7 +9,7 @@ import (
 	"github.com/nicholaschiasson/adventofcode/utils"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	sum := 0
 	for _, line := range lines {
@@ -27,5 +27,5 @@ func Part01(input string) int {
 		utils.Check(err)
 		sum += num
 	}
-	return sum
+	return fmt.Sprint(sum)
 }

@@ -1,6 +1,8 @@
 package day05
 
-func Part02(input string) int {
+import "fmt"
+
+func Part02(input string, _ ...any) string {
 	buttons := ParseButtons(input)
 
 	seen := map[int]struct{}{}
@@ -25,5 +27,5 @@ func Part02(input string) int {
 		sum += n
 	}
 
-	return sum
+	return fmt.Sprint(sum)
 }

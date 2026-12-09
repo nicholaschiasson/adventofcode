@@ -1,6 +1,8 @@
 package day02
 
-func Part01(input string) int {
+import "fmt"
+
+func Part01(input string, _ ...any) string {
 	colors := [...]rune{'r', 'o', 'y', 'g', 'b', 'v'}
 
 	distances := map[rune]map[rune]int{}
@@ -19,5 +21,5 @@ func Part01(input string) int {
 		distance += distances[color][nextColor]
 	}
 
-	return distance
+	return fmt.Sprint(distance)
 }

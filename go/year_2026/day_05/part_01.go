@@ -1,6 +1,7 @@
 package day05
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 
@@ -91,7 +92,7 @@ func ParseButtons(input string) map[string]Button {
 	return buttons
 }
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	buttons := ParseButtons(input)
 
 	seen := map[int]struct{}{}
@@ -120,5 +121,5 @@ func Part01(input string) int {
 		sum += n
 	}
 
-	return sum
+	return fmt.Sprint(sum)
 }

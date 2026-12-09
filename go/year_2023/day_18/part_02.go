@@ -1,13 +1,14 @@
 package day18
 
 import (
+	"fmt"
 	"math"
 	"strings"
 
 	. "github.com/nicholaschiasson/adventofcode/year_2023/day_18/vector"
 )
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	vertex := Vector([]int{0, 0})
 	area2 := 0
@@ -19,5 +20,5 @@ func Part02(input string) int {
 		perimeter += instruction.Magnitude()
 		vertex = next
 	}
-	return int(math.Abs(float64(area2)/2)) + (perimeter / 2) + 1
+	return fmt.Sprint(int(math.Abs(float64(area2)/2)) + (perimeter / 2) + 1)
 }

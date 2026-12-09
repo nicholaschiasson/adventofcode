@@ -1,11 +1,12 @@
 package day09
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	sum := 0
 	for _, line := range lines {
@@ -33,5 +34,5 @@ func Part01(input string) int {
 		}
 		sum += history[0][len(history[0])-1]
 	}
-	return sum
+	return fmt.Sprint(sum)
 }

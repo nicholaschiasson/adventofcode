@@ -1,6 +1,7 @@
 package day20
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/nicholaschiasson/adventofcode/year_2023/day_20/module"
@@ -20,7 +21,7 @@ func pressButton(broadcaster module.Module, messageHook func(module.Message)) {
 	}
 }
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	modules := map[string]module.Module{}
 	for _, line := range strings.Split(input, "\n") {
 		name, _, _ := strings.Cut(line, " -> ")
@@ -51,5 +52,5 @@ func Part01(input string) int {
 			}
 		})
 	}
-	return lows * highs
+	return fmt.Sprint(lows * highs)
 }

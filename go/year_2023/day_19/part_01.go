@@ -156,7 +156,7 @@ func ParseWorkflow(s string) Workflow {
 
 var workflows map[string]Workflow = map[string]Workflow{}
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	workflowsInput, partsInput, _ := strings.Cut(input, "\n\n")
 	workflowsLines := strings.Split(workflowsInput, "\n")
 	partsLines := strings.Split(partsInput, "\n")
@@ -175,5 +175,5 @@ func Part01(input string) int {
 		}
 	}
 
-	return sum
+	return fmt.Sprint(sum)
 }

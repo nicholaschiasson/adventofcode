@@ -8,7 +8,7 @@ import (
 	"github.com/nicholaschiasson/adventofcode/utils"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	dial := 50
 	zeroes := 0
 
@@ -28,5 +28,5 @@ func Part01(input string) int {
 		}
 	}
 
-	return zeroes
+	return fmt.Sprint(zeroes)
 }

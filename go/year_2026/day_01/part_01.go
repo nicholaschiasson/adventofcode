@@ -1,13 +1,14 @@
 package day01
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 
 	"github.com/nicholaschiasson/adventofcode/utils"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	occurences := make(map[int]int)
 
 	for _, line := range strings.Split(input, "\n") {
@@ -32,5 +33,5 @@ func Part01(input string) int {
 		}
 	}
 
-	return tops[0] * tops[1] * tops[2]
+	return fmt.Sprint(tops[0] * tops[1] * tops[2])
 }

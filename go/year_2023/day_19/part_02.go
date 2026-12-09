@@ -1,6 +1,7 @@
 package day19
 
 import (
+	"fmt"
 	"strings"
 )
 
@@ -69,7 +70,7 @@ func countCombinations(workflow string, ranges map[string]Range) int {
 	return combinations
 }
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	workflowsInput, _, _ := strings.Cut(input, "\n\n")
 	workflowsLines := strings.Split(workflowsInput, "\n")
 
@@ -78,10 +79,10 @@ func Part02(input string) int {
 		workflows[name] = ParseWorkflow(workflow)
 	}
 
-	return countCombinations("in", map[string]Range{
+	return fmt.Sprint(countCombinations("in", map[string]Range{
 		"x": {1, 4000},
 		"m": {1, 4000},
 		"a": {1, 4000},
 		"s": {1, 4000},
-	})
+	}))
 }

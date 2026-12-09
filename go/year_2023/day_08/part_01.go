@@ -38,11 +38,11 @@ func parseInput(input string) ([]Instruction, map[string][2]string) {
 	return instructions, network
 }
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	instructions, network := parseInput(input)
 	steps := 0
 	for node := "AAA"; node != "ZZZ"; steps++ {
 		node = network[node][instructions[steps%len(instructions)]]
 	}
-	return steps
+	return fmt.Sprint(steps)
 }

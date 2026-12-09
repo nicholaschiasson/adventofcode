@@ -1,8 +1,11 @@
 package day17
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	graph := Graph{
 		nodes: [][]*Node{},
 	}
@@ -25,5 +28,5 @@ func Part02(input string) int {
 			}
 		}
 	}
-	return leastHeatLoss(&graph, 0, 0, len(graph.nodes[0])-1, len(graph.nodes)-1, 4, 10)
+	return fmt.Sprint(leastHeatLoss(&graph, 0, 0, len(graph.nodes[0])-1, len(graph.nodes)-1, 4, 10))
 }

@@ -1,13 +1,14 @@
 package day03
 
 import (
+	"fmt"
 	"math"
 	"strconv"
 	"strings"
 	"unicode"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	schematic := make([][]int, len(lines))
 	for i, line := range lines {
@@ -49,5 +50,5 @@ func Part01(input string) int {
 			}
 		}
 	}
-	return sum
+	return fmt.Sprint(sum)
 }

@@ -1,11 +1,12 @@
 package day02
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 )
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	sum := 0
 	for _, line := range lines {
@@ -26,5 +27,5 @@ func Part02(input string) int {
 		}
 		sum += product
 	}
-	return sum
+	return fmt.Sprint(sum)
 }

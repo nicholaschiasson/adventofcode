@@ -1,10 +1,11 @@
 package day03
 
 import (
+	"fmt"
 	"strings"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	rows := strings.Split(input, "\n")
 	gridHeight := len(rows)
 	grid := make([][]bool, gridHeight)
@@ -41,5 +42,5 @@ func Part01(input string) int {
 		}
 	}
 
-	return squares
+	return fmt.Sprint(squares)
 }

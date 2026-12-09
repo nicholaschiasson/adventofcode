@@ -1,11 +1,12 @@
 package day02
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	bag := map[string]int{"red": 12, "green": 13, "blue": 14}
 	sum := 0
@@ -23,5 +24,5 @@ GAME:
 		}
 		sum += i + 1
 	}
-	return sum
+	return fmt.Sprint(sum)
 }

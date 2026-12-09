@@ -1,6 +1,7 @@
 package day11
 
 import (
+	"fmt"
 	"math"
 	"strings"
 )
@@ -14,7 +15,7 @@ type Galaxy struct {
 	position Position
 }
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	rowPositions := []int{}
 	columnPositions := []int{}
@@ -58,5 +59,5 @@ func Part01(input string) int {
 			sum += int(math.Abs(xJ-xI) + math.Abs(yJ-yI))
 		}
 	}
-	return sum
+	return fmt.Sprint(sum)
 }

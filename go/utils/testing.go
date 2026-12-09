@@ -7,15 +7,16 @@ import (
 
 type TestCase struct {
 	Name, Input string
-	Want        int
+	Extra       []any
+	Want        string
 }
 
 func RunTestCases(t *testing.T, aocFunc AocFunc, testCases []TestCase) {
 	for i, tt := range testCases {
 		t.Run(fmt.Sprintf("%v#%03v", tt.Name, i), func(t *testing.T) {
-			ans := aocFunc(tt.Input)
+			ans := aocFunc(tt.Input, tt.Extra...)
 			if ans != tt.Want {
-				t.Errorf("got %d, want %d", ans, tt.Want)
+				t.Errorf("got %s, want %s", ans, tt.Want)
 			}
 		})
 	}

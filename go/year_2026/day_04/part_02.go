@@ -1,8 +1,11 @@
 package day04
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	type Color struct {
 		idx int
 		col rune
@@ -37,5 +40,5 @@ func Part02(input string) int {
 		}
 	}
 
-	return i
+	return fmt.Sprint(i)
 }

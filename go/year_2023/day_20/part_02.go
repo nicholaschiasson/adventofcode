@@ -1,6 +1,7 @@
 package day20
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/nicholaschiasson/adventofcode/year_2023/day_20/module"
@@ -17,7 +18,7 @@ func lcm(a, b int) int {
 	return a * b / gcd(a, b)
 }
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	modules := map[string]module.Module{}
 	for _, line := range strings.Split(input, "\n") {
 		name, _, _ := strings.Cut(line, " -> ")
@@ -63,5 +64,5 @@ func Part02(input string) int {
 	for _, presses := range fewestPresses {
 		fewestCommonPresses = lcm(fewestCommonPresses, presses)
 	}
-	return fewestCommonPresses
+	return fmt.Sprint(fewestCommonPresses)
 }

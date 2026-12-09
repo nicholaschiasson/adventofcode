@@ -1,6 +1,7 @@
 package day12
 
 import (
+	"fmt"
 	"strconv"
 	"strings"
 )
@@ -72,11 +73,11 @@ func RecordFromString(s string) Record {
 	return Record{map[[2]int]int{}, contiguousDamaged, springs}
 }
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	lines := strings.Split(input, "\n")
 	arrangements := 0
 	for _, line := range lines {
 		arrangements += RecordFromString(line).arrangements(0, 0)
 	}
-	return arrangements
+	return fmt.Sprint(arrangements)
 }

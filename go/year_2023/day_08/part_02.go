@@ -1,6 +1,7 @@
 package day09
 
 import (
+	"fmt"
 	"strings"
 )
 
@@ -15,7 +16,7 @@ func lcm(a, b int) int {
 	return a * b / gcd(a, b)
 }
 
-func Part02(input string) int {
+func Part02(input string, _ ...any) string {
 	instructions, network := parseInput(input)
 	ghosts := []string{}
 	for k := range network {
@@ -37,5 +38,5 @@ func Part02(input string) int {
 	for step := range stepsSet {
 		leastSteps = lcm(leastSteps, step)
 	}
-	return leastSteps
+	return fmt.Sprint(leastSteps)
 }

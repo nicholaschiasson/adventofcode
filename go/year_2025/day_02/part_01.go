@@ -1,6 +1,7 @@
 package day02
 
 import (
+	"fmt"
 	"math"
 	"strconv"
 	"strings"
@@ -8,7 +9,7 @@ import (
 	"github.com/nicholaschiasson/adventofcode/utils"
 )
 
-func Part01(input string) int {
+func Part01(input string, _ ...any) string {
 	invalids := make([]int, 0)
 	for _, r := range strings.Split(input, ",") {
 		low, high, _ := strings.Cut(r, "-")
@@ -33,5 +34,5 @@ func Part01(input string) int {
 	for _, i := range invalids {
 		sum += i
 	}
-	return sum
+	return fmt.Sprint(sum)
 }
